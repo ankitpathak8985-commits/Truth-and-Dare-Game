@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth or Dare 🔥</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <header>
+        <div class="logo">🔥 Truth<span>Or</span>Dare</div>
+
+        <button id="soundBtn" class="icon-btn">🔊</button>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <main id="setupScreen" class="screen active">
+
+        <div class="card setup-card">
+
+            <div class="game-icon">🎮</div>
+
+            <h1>Truth or Dare</h1>
+            <p class="subtitle">
+                The ultimate party challenge game
+            </p>
+
+            <div class="section-title">
+                <span>👥</span>
+                Add Players
+            </div>
+
+            <div class="player-input">
+                <input
+                    type="text"
+                    id="playerInput"
+                    placeholder="Enter player name..."
+                    maxlength="15"
+                >
+                <button id="addPlayerBtn">+</button>
+            </div>
+
+            <div id="playerList" class="player-list">
+                <!-- Players added here -->
+            </div>
+
+            <div class="settings">
+
+                <div class="setting">
+                    <label>Difficulty</label>
+
+                    <select id="difficulty">
+                        <option value="easy">😊 Easy</option>
+                        <option value="medium" selected>😈 Medium</option>
+                        <option value="extreme">🔥 Extreme</option>
+                    </select>
+                </div>
+
+                <div class="setting">
+                    <label>Dare Timer</label>
+
+                    <select id="timerSetting">
+                        <option value="15">15 seconds</option>
+                        <option value="30" selected>30 seconds</option>
+                        <option value="60">60 seconds</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="startBtn" class="primary-btn" disabled>
+                🎮 Start Game
+            </button>
+
+            <p class="minimum">
+                Add at least 2 players
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- GAME SCREEN -->
+    <main id="gameScreen" class="screen">
+
+        <div class="game-top">
+
+            <div class="round-info">
+                Round <span id="roundNumber">1</span>
+            </div>
+
+            <button id="restartBtn" class="small-btn">
+                ↻ Restart
+            </button>
+
+        </div>
+
+        <div class="turn-card card">
+
+            <p class="turn-label">IT'S YOUR TURN</p>
+
+            <div id="currentPlayer" class="current-player">
+                ANKIT
+            </div>
+
+            <div class="player-badge">
+                🎯 Choose your challenge
+            </div>
+
+            <div class="choice-container">
+
+                <button id="truthBtn" class="choice truth">
+                    <span class="choice-icon">😇</span>
+                    <span class="choice-title">TRUTH</span>
+                    <span class="choice-description">
+                        Answer honestly
+                    </span>
+                </button>
+
+                <button id="dareBtn" class="choice dare">
+                    <span class="choice-icon">😈</span>
+                    <span class="choice-title">DARE</span>
+                    <span class="choice-description">
+                        Complete the challenge
+                    </span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="scoreboard card">
+
+            <div class="score-title">
+                🏆 Leaderboard
+            </div>
+
+            <div id="scoreList"></div>
+
+        </div>
+
+    </main>
+
+
+    <!-- CHALLENGE SCREEN -->
+    <main id="challengeScreen" class="screen">
+
+        <div class="challenge-card card">
+
+            <div id="challengeType" class="challenge-type">
+                TRUTH
+            </div>
+
+            <div id="difficultyBadge" class="difficulty-badge">
+                MEDIUM
+            </div>
+
+            <div class="challenge-player">
+                <span id="challengePlayer">Ankit</span>'s challenge
+            </div>
+
+            <div id="challengeText" class="challenge-text">
+                What is the most embarrassing thing you've ever done?
+            </div>
+
+            <div id="timerContainer" class="timer-container hidden">
+
+                <div class="timer-circle">
+                    <span id="timer">30</span>
+                </div>
+
+                <div class="timer-label">
+                    Time remaining
+                </div>
+
+            </div>
+
+            <div class="challenge-actions">
+
+                <button id="completeBtn" class="primary-btn">
+                    ✅ Completed
+                </button>
+
+                <button id="skipBtn" class="secondary-btn">
+                    ⏭️ Skip
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- RESULT / GAME OVER -->
+    <main id="resultScreen" class="screen">
+
+        <div class="result-card card">
+
+            <div class="trophy">🏆</div>
+
+            <h1>Game Over!</h1>
+
+            <p>Great game everyone 🔥</p>
+
+            <div id="finalScores"></div>
+
+            <button id="playAgainBtn" class="primary-btn">
+                🔄 Play Again
+            </button>
+
+            <button id="newGameBtn" class="secondary-btn">
+                🏠 New Game
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <div id="toast" class="toast">
+        Message
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
